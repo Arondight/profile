@@ -1,0 +1,35 @@
+{
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "lastChangelogVersion": "1.10.0",
+  "theme": "dark",
+  "hideThinkingBlock": true,
+  "defaultProvider": "qwen-token-plan-cn",
+  "defaultModel": "deepseek-v4.1-flash-1214",
+  "packages": ["npm:pi-wakatime"],
+  "defaultThinkingLevel": "max",
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true,
+    "reasoningDrops": true
+  },
+  "externalEditor": "vim",
+  "defaultTools": [
+    "read",
+    "bash",
+    "edit",
+    "write",
+    "grep",
+    "find",
+    "ls",
+    "codemode",
+    "tool_search"
+  ],
+  "terminal": {
+    "showImages": true,
+    "showTerminalProgress": true
+  },
+  "markdown": {
+    "mermaid": "streaming"
+  }
+}

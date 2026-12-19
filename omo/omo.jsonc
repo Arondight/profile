@@ -3,14 +3,21 @@
   "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/omo.schema.json",
   // [native]    OmO Native 读取
   "[native]": {
-    // 主 agent（会话模型），provider 中只有 glm-5.3 在推荐模型集合内。
+    // 主 agent（会话模型）：Kimi K3.1 Pro 是官方 Daily · Normal 的 Kimi 档，
+    // 也是当前推荐的 Kimi 主模型。qwen-token-plan-cn 不在内置 lane 的
+    // provider 白名单里，所以这里用自定义 profile 显式指定，并保留 GLM 5.4 回退。
     // 只用于新建 Desktop / headless 会话，不覆盖 agents / categories 的独立模型链。
     "model_profiles": {
       "token-plan-cn": {
         "display_name": "Alibaba Token Plan (China)",
+        "caution": "Kimi K3.1 Pro 的思考 token 消耗较高",
         "models": [
           {
-            "model": "qwen-token-plan-cn/glm-5.3",
+            "model": "qwen-token-plan-cn/kimi-k3.1-pro",
+            "reasoning": "max",
+          },
+          {
+            "model": "qwen-token-plan-cn/glm-5.4",
             "reasoning": "max",
           },
         ],
@@ -20,151 +27,154 @@
     // 只读研究与计划评审 agent
     "agents": {
       "plan-consultant": {
-        "model": "qwen-token-plan-cn/glm-5.3",
+        "model": "qwen-token-plan-cn/kimi-k3.1-pro",
         "reasoning": "max",
       },
+      // 与主模型保持不同家族，给计划评审一个独立视角
       "plan-reviewer": {
-        "model": "qwen-token-plan-cn/glm-5.3",
+        "model": "qwen-token-plan-cn/glm-5.4",
         "reasoning": "max",
       },
       "explore": {
-        "model": "qwen-token-plan-cn/deepseek-v4.1-flash-1017",
+        "model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
         "reasoning": "max",
       },
       "librarian": {
-        "model": "qwen-token-plan-cn/deepseek-v4.1-flash-1017",
+        "model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
         "reasoning": "max",
       },
     },
-    // 委派 category：S 档统一 glm-5.3，deep-low 走视觉旗舰，B 档走快模型
+    // 委派 category：
+    //   K3.1 Pro 负责 Claude 风格的编排、设计、创意与写作；
+    //   GLM 5.4 负责 GPT 倾向的深度推理通道，并作为独立评审模型；
+    //   qwen4-max 负责多模态深水区；
+    //   DeepSeek V4.1 Flash 负责检索与快任务。
     "categories": {
       "architect": {
-        "model": "qwen-token-plan-cn/glm-5.3",
+        "model": "qwen-token-plan-cn/kimi-k3.1-pro",
         "reasoning": "max",
       },
       "visual-engineering": {
-        "model": "qwen-token-plan-cn/glm-5.3",
+        "model": "qwen-token-plan-cn/kimi-k3.1-pro",
         "reasoning": "max",
       },
       "ultrabrain": {
-        "model": "qwen-token-plan-cn/glm-5.3",
+        "model": "qwen-token-plan-cn/glm-5.4",
         "reasoning": "max",
       },
-      "deep-low": {
-        "model": "qwen-token-plan-cn/qwen3.8-max",
+      // 5.1.108 起 deep-low / deep-high 合并为 deep（旧名仍加载为 deep）
+      "deep": {
+        "model": "qwen-token-plan-cn/qwen4-max",
         "reasoning": "xhigh",
       },
-      "deep-high": {
-        "model": "qwen-token-plan-cn/glm-5.3",
-        "reasoning": "max",
-      },
       "artistry": {
-        "model": "qwen-token-plan-cn/glm-5.3",
+        "model": "qwen-token-plan-cn/kimi-k3.1-pro",
         "reasoning": "max",
       },
       "unspecified-high": {
-        "model": "qwen-token-plan-cn/glm-5.3",
+        "model": "qwen-token-plan-cn/kimi-k3.1-pro",
         "reasoning": "max",
       },
       "writing": {
-        "model": "qwen-token-plan-cn/glm-5.3",
+        "model": "qwen-token-plan-cn/kimi-k3.1-pro",
         "reasoning": "max",
       },
+      // DeepSeek 各角色统一使用 max：思考开关的成本差异较小，优先保证质量。
       "quick": {
-        "model": "qwen-token-plan-cn/deepseek-v4.1-flash-1017",
+        "model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
         "reasoning": "max",
       },
       "unspecified-low": {
-        "model": "qwen-token-plan-cn/deepseek-v4.1-flash-1017",
+        "model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
         "reasoning": "max",
       },
     },
   },
   // [opencode]  OpenCode 插件读取
   "[opencode]": {
-    // 主编排、规划、评审、检索等 agent
+    // 主编排、规划、执行指挥与检索 agent。
+    // sisyphus / prometheus / metis 都是官方链上已有 Kimi K3.1 Pro 的 Claude 风格角色。
     "agents": {
       "sisyphus": {
-        "model": "alibaba-token-plan-cn/glm-5.3",
-        "reasoning": "max",
-      },
-      "hephaestus": {
-        "model": "alibaba-token-plan-cn/glm-5.3",
-        "reasoning": "max",
-      },
-      "oracle": {
-        "model": "alibaba-token-plan-cn/glm-5.3",
+        "model": "alibaba-token-plan-cn/kimi-k3.1-pro",
         "reasoning": "max",
       },
       "prometheus": {
-        "model": "alibaba-token-plan-cn/glm-5.3",
+        "model": "alibaba-token-plan-cn/kimi-k3.1-pro",
         "reasoning": "max",
       },
       "metis": {
-        "model": "alibaba-token-plan-cn/glm-5.3",
-        "reasoning": "max",
-      },
-      "momus": {
-        "model": "alibaba-token-plan-cn/glm-5.3",
+        "model": "alibaba-token-plan-cn/kimi-k3.1-pro",
         "reasoning": "max",
       },
       "atlas": {
-        "model": "alibaba-token-plan-cn/glm-5.3",
-        "reasoning": "high",
+        "model": "alibaba-token-plan-cn/kimi-k3.1-pro",
+        "reasoning": "max",
       },
       "sisyphus-junior": {
-        "model": "alibaba-token-plan-cn/glm-5.3",
-        "reasoning": "high",
+        "model": "alibaba-token-plan-cn/kimi-k3.1-pro",
+        "reasoning": "max",
+      },
+      // oracle / momus 使用 GLM 5.4，给主编排与评审提供不同家族的第二视角
+      "oracle": {
+        "model": "alibaba-token-plan-cn/glm-5.4",
+        "reasoning": "max",
+      },
+      "momus": {
+        "model": "alibaba-token-plan-cn/glm-5.4",
+        "reasoning": "max",
       },
       "explore": {
-        "model": "alibaba-token-plan-cn/deepseek-v4.1-flash-1017",
+        "model": "alibaba-token-plan-cn/deepseek-v4.1-flash-1214",
         "reasoning": "max",
       },
       "librarian": {
-        "model": "alibaba-token-plan-cn/deepseek-v4.1-flash-1017",
+        "model": "alibaba-token-plan-cn/deepseek-v4.1-flash-1214",
         "reasoning": "max",
       },
       "multimodal-looker": {
-        "model": "alibaba-token-plan-cn/qwen3.8-max",
+        "model": "alibaba-token-plan-cn/qwen4-max",
         "reasoning": "xhigh",
       },
+      // hephaestus 仅接受 GPT 模型（no-hephaestus-non-gpt hook）。
+      // Token Plan 不提供 GPT，故禁用；接入 GPT provider 后改为指定模型并移除 disable。
+      "hephaestus": {
+        "disable": true,
+      },
     },
-    // 委派 category：S 档统一 glm-5.3，B 档走快模型
+    // 委派 category：与 Native 保持同一能力档思路
     "categories": {
       "visual-engineering": {
-        "model": "alibaba-token-plan-cn/glm-5.3",
+        "model": "alibaba-token-plan-cn/kimi-k3.1-pro",
         "reasoning": "max",
       },
       "ultrabrain": {
-        "model": "alibaba-token-plan-cn/glm-5.3",
+        "model": "alibaba-token-plan-cn/glm-5.4",
         "reasoning": "max",
       },
-      "deep-low": {
-        "model": "alibaba-token-plan-cn/glm-5.3",
-        "reasoning": "max",
-      },
-      "deep-high": {
-        "model": "alibaba-token-plan-cn/glm-5.3",
-        "reasoning": "max",
+      // 5.1.108 起 deep-low / deep-high 合并为 deep（旧名仍加载为 deep）
+      "deep": {
+        "model": "alibaba-token-plan-cn/qwen4-max",
+        "reasoning": "xhigh",
       },
       "artistry": {
-        "model": "alibaba-token-plan-cn/glm-5.3",
+        "model": "alibaba-token-plan-cn/kimi-k3.1-pro",
         "reasoning": "max",
       },
       "unspecified-high": {
-        "model": "alibaba-token-plan-cn/glm-5.3",
+        "model": "alibaba-token-plan-cn/kimi-k3.1-pro",
         "reasoning": "max",
       },
       "quick": {
-        "model": "alibaba-token-plan-cn/deepseek-v4.1-flash-1017",
+        "model": "alibaba-token-plan-cn/deepseek-v4.1-flash-1214",
         "reasoning": "max",
       },
       "unspecified-low": {
-        "model": "alibaba-token-plan-cn/deepseek-v4.1-flash-1017",
+        "model": "alibaba-token-plan-cn/deepseek-v4.1-flash-1214",
         "reasoning": "max",
       },
       "writing": {
-        "model": "alibaba-token-plan-cn/glm-5.3",
+        "model": "alibaba-token-plan-cn/kimi-k3.1-pro",
         "reasoning": "max",
       },
     },
