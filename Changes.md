@@ -1,3 +1,9 @@
+- v2026-12-24
+  - omo
+    - 更新模型链、分类与 agent 集合，移除已退役的 artistry / writing / ultrabrain 与 librarian
+    - 增加与 pi 同步的引擎设置和按键配置
+  - pi
+    - 更新文档
 - v2026-12-19
   - omo
     - 更新说明和配置

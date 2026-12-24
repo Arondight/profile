@@ -24,7 +24,7 @@
       },
     },
     "model_profile": "token-plan-cn",
-    // 只读研究与计划评审 agent
+    // 只读研究与计划评审 agent（5.1.168 起 librarian 已移除，由 explore 统一负责）
     "agents": {
       "plan-consultant": {
         "model": "qwen-token-plan-cn/kimi-k3.1-pro",
@@ -39,14 +39,12 @@
         "model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
         "reasoning": "max",
       },
-      "librarian": {
-        "model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
-        "reasoning": "max",
-      },
     },
-    // 委派 category：
+    // 委派 category：5.1.168 起内置 6 个（architect + 5 个共用分类）。
+    // 旧分类已退役：artistry→visual-engineering、git→quick、
+    // writing→unspecified-low、ultrabrain→deep；这里直接使用规范名称。
     //   K3.1 Pro 负责 Claude 风格的编排、设计、创意与写作；
-    //   GLM 5.4 负责 GPT 倾向的深度推理通道，并作为独立评审模型；
+    //   GLM 5.4 负责独立评审；
     //   qwen4-max 负责多模态深水区；
     //   DeepSeek V4.1 Flash 负责检索与快任务。
     "categories": {
@@ -58,24 +56,12 @@
         "model": "qwen-token-plan-cn/kimi-k3.1-pro",
         "reasoning": "max",
       },
-      "ultrabrain": {
-        "model": "qwen-token-plan-cn/glm-5.4",
-        "reasoning": "max",
-      },
       // 5.1.108 起 deep-low / deep-high 合并为 deep（旧名仍加载为 deep）
       "deep": {
         "model": "qwen-token-plan-cn/qwen4-max",
         "reasoning": "xhigh",
       },
-      "artistry": {
-        "model": "qwen-token-plan-cn/kimi-k3.1-pro",
-        "reasoning": "max",
-      },
       "unspecified-high": {
-        "model": "qwen-token-plan-cn/kimi-k3.1-pro",
-        "reasoning": "max",
-      },
-      "writing": {
         "model": "qwen-token-plan-cn/kimi-k3.1-pro",
         "reasoning": "max",
       },
@@ -128,10 +114,6 @@
         "model": "alibaba-token-plan-cn/deepseek-v4.1-flash-1214",
         "reasoning": "max",
       },
-      "librarian": {
-        "model": "alibaba-token-plan-cn/deepseek-v4.1-flash-1214",
-        "reasoning": "max",
-      },
       "multimodal-looker": {
         "model": "alibaba-token-plan-cn/qwen4-max",
         "reasoning": "xhigh",
@@ -142,24 +124,16 @@
         "disable": true,
       },
     },
-    // 委派 category：与 Native 保持同一能力档思路
+    // 委派 category：与 Native 共用 5 个规范分类（OpenCode 没有内置 architect）。
     "categories": {
       "visual-engineering": {
         "model": "alibaba-token-plan-cn/kimi-k3.1-pro",
-        "reasoning": "max",
-      },
-      "ultrabrain": {
-        "model": "alibaba-token-plan-cn/glm-5.4",
         "reasoning": "max",
       },
       // 5.1.108 起 deep-low / deep-high 合并为 deep（旧名仍加载为 deep）
       "deep": {
         "model": "alibaba-token-plan-cn/qwen4-max",
         "reasoning": "xhigh",
-      },
-      "artistry": {
-        "model": "alibaba-token-plan-cn/kimi-k3.1-pro",
-        "reasoning": "max",
       },
       "unspecified-high": {
         "model": "alibaba-token-plan-cn/kimi-k3.1-pro",
@@ -171,10 +145,6 @@
       },
       "unspecified-low": {
         "model": "alibaba-token-plan-cn/deepseek-v4.1-flash-1214",
-        "reasoning": "max",
-      },
-      "writing": {
-        "model": "alibaba-token-plan-cn/kimi-k3.1-pro",
         "reasoning": "max",
       },
     },

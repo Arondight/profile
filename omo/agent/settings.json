@@ -1,0 +1,17 @@
+{
+  "theme": "dark",
+  "hideThinkingBlock": true,
+  "defaultProvider": "qwen-token-plan-cn",
+  "defaultModel": "kimi-k3.1-pro",
+  "packages": ["npm:pi-wakatime"],
+  "defaultThinkingLevel": "max",
+  "showCacheMissNotices": true,
+  "externalEditor": "vim",
+  "terminal": {
+    "showImages": true,
+    "showTerminalProgress": true
+  },
+  "markdown": {
+    "mermaid": "streaming"
+  }
+}
